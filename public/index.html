@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>getPrimeNumbers</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #111; line-height: 1.5; }
+    h1 { margin-bottom: 4px; }
+    p.desc { color: #444; margin-top: 0; }
+    .card { border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-top: 20px; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; }
+    input[type="text"] { flex: 1; min-width: 180px; padding: 8px 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 14px; font-size: 15px; cursor: pointer; border: 1px solid #222; background: #222; color: #fff; border-radius: 4px; }
+    button.secondary { background: #fff; color: #222; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1>getPrimeNumbers</h1>
+  <p class="desc">This program prints prime numbers between the range of 0 and the number of your choice.</p>
+
+  <div class="card">
+    <h2>Run <code>getPrimes(n)</code></h2>
+    <form id="prime-form">
+      <input id="n-input" type="text" placeholder="Enter a number (e.g. 21, 0, 1, -5, abc)" value="21" />
+      <button type="submit">Get Primes</button>
+    </form>
+    <pre id="prime-output">Click "Get Primes" to run.</pre>
+  </div>
+
+  <div class="card">
+    <h2>Mocha &amp; Chai Test Suite</h2>
+    <button id="run-tests" class="secondary" type="button">Run Tests</button>
+    <pre id="test-output">Click "Run Tests" to execute code test/getPrimeCodeTesting.js.</pre>
+  </div>
+
+  <script>
+    const form = document.getElementById('prime-form');
+    const input = document.getElementById('n-input');
+    const primeOutput = document.getElementById('prime-output');
+    const runTestsBtn = document.getElementById('run-tests');
+    const testOutput = document.getElementById('test-output');
+
+    async function runPrimes(value) {
+      primeOutput.textContent = 'Running...';
+      try {
+        const res = await fetch('/api/primes?n=' + encodeURIComponent(value));
+        const data = await res.json();
+        primeOutput.textContent = data.result;
+      } catch (err) {
+        primeOutput.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runPrimes(input.value);
+    });
+
+    runTestsBtn.addEventListener('click', async () => {
+      testOutput.textContent = 'Running mocha tests...';
+      try {
+        const res = await fetch('/api/test');
+        const data = await res.json();
+        testOutput.textContent = data.output || ('Exit code: ' + data.exitCode);
+      } catch (err) {
+        testOutput.textContent = 'Error: ' + err.message;
+      }
+    });
+
+    runPrimes(input.value);
+  </script>
+</body>
+</html>

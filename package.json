@@ -2,9 +2,13 @@
   "name": "primenumbers",
   "version": "1.0.0",
   "description": "Asimple function with TDD implementation in Mocha and Chai",
-  "main": "getPrimes.js",
+  "main": "my codes/getprimes.js",
   "scripts": {
-    "test": "mocha getPrimeCodeTesting.js"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -c server.js && node -c \"my codes/getprimes.js\" && node -c \"code test/getPrimeCodeTesting.js\"",
+    "lint": "node -c server.js && node -c \"my codes/getprimes.js\" && node -c \"code test/getPrimeCodeTesting.js\"",
+    "test": "mocha \"code test/getPrimeCodeTesting.js\""
   },
   "repository": {
     "type": "git",

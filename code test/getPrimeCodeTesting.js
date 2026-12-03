@@ -2,7 +2,7 @@
 
 var expect = require("chai").expect;
 var assert = require("chai").assert;
-var primes = require('./getprimes');
+var primes = require('../my codes/getprimes');
 
 "use strict";
 
